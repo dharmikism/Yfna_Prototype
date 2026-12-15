@@ -1,16 +1,30 @@
-# campus_ai_proto
+# YFNA: Your Friendly Neighbourhood Application
 
-A new Flutter project.
+A Flutter prototype for reporting campus and civic issues with a photo, then sorting each report to the right department.
 
-## Getting Started
+## How it works
 
-This project is a starting point for a Flutter application.
+1. **Log in** and pick a mode.
+2. **Report a complaint:** choose a photo of the problem (broken light, leak, garbage and so on) and submit it. The reporter sees the status of their last complaint.
+3. **Supra.ai review:** the review screen lists every complaint. Each one is tagged with a problem type (Electrical, Water, Infrastructure, Cleanliness) and routed to a department, which updates the status the reporter sees.
 
-A few resources to get you started if this is your first Flutter project:
+## Current state
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+This is an early hackathon prototype. Classification is picked by hand on the review screen, standing in for the planned image model, and complaints are kept in memory for the demo. Firebase is initialised but not yet used for storage.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Next steps
+
+- Classify the photo automatically with an image model
+- Save complaints in Cloud Firestore so they sync across devices in real time
+- Add location to each report and a status timeline
+
+## Tech
+
+Flutter (Dart), `image_picker`, Firebase Core and Cloud Firestore.
+
+## Run it
+
+```bash
+flutter pub get
+flutter run -d chrome   # or an Android device
+```
